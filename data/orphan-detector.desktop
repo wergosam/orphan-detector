@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Orphan Detector
+GenericName=Leftover Folder Finder
+GenericName[de]=Finder für verwaiste Ordner
+GenericName[es]=Detector de carpetas huérfanas
+GenericName[fr]=Détecteur de dossiers orphelins
+GenericName[it]=Rilevatore di cartelle orfane
+GenericName[pt_BR]=Detector de pastas órfãs
+Comment=Find leftover folders of uninstalled programs in your home directory
+Comment[de]=Verwaiste Ordner deinstallierter Programme im Home-Verzeichnis finden
+Comment[es]=Encuentra carpetas sobrantes de programas desinstalados en tu carpeta personal
+Comment[fr]=Trouver les dossiers résiduels de programmes désinstallés dans le répertoire personnel
+Comment[it]=Trova le cartelle residue di programmi disinstallati nella cartella home
+Comment[pt_BR]=Encontre pastas remanescentes de programas desinstalados na sua pasta pessoal
+Keywords=orphan;leftover;cleanup;config;cache;home;
+Keywords[de]=verwaist;Überreste;Aufräumen;Konfiguration;Cache;Home;
+Keywords[es]=huérfano;sobrantes;limpieza;configuración;caché;
+Keywords[fr]=orphelin;résidus;nettoyage;configuration;cache;
+Keywords[it]=orfano;residui;pulizia;configurazione;cache;
+Keywords[pt_BR]=órfão;remanescentes;limpeza;configuração;cache;
+Exec=orphan-detector
+Icon=orphan-detector
+Terminal=false
+StartupNotify=true
+Categories=System;Utility;Qt;

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Startskript: orphan-detector liegt mit seinen Modulen (core/, ui/) unter
+# /usr/lib/orphan-detector, damit deren allgemeine Namen nicht mit anderen
+# Python-Paketen kollidieren.
+exec /usr/bin/python3 /usr/lib/orphan-detector/orphan_detector.py "$@"

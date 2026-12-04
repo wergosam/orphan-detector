@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>orphan-detector</title>
+  <defs>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd569"/>
+      <stop offset="1" stop-color="#f0a935"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ordner: Rückseite mit Reiter, davor die Vorderseite -->
+  <path d="M12 47 Q12 33 26 33 H66 Q73 33 78 38 L95 52 H190 Q202 52 202 64 V110 H12 Z" fill="#d38f22"/>
+  <rect x="12" y="57" width="210" height="142" rx="14" fill="url(#folder)"/>
+
+  <!-- Lupe: Griff, Ring mit weißer Linse, Fragezeichen -->
+  <path d="M184 163 L231 211" stroke="#257a9a" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <circle cx="150" cy="129" r="47.6" fill="#ffffff" stroke="#257a9a" stroke-width="17"/>
+  <path d="M137 112 a14 14 0 1 1 22 11 c-6 4 -9 7 -9 14" fill="none" stroke="#257a9a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="152" r="7.5" fill="#257a9a"/>
+</svg>
