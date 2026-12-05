@@ -160,6 +160,12 @@ def parse_args():
     )
 
     p.add_argument(
+        "--packages",
+        action="store_true",
+        help="Verwaiste Pakete auflisten (nur Anzeige, es wird nichts entfernt) und beenden"
+    )
+
+    p.add_argument(
         "--verify",
         metavar="PFAD",
         help="Einen einzelnen Ordner ausführlich prüfen (wie \"Prüfen...\" in der GUI) und beenden"
@@ -229,6 +235,12 @@ def main():
 
     if args.verify:
         print(format_text(verify(args.verify)))
+        return
+
+    if args.packages:
+        from core import pkg_orphans
+
+        print(pkg_orphans.format_report(pkg_orphans.scan()))
         return
 
     # Console fallback modes - explicit opt-in only.

@@ -67,6 +67,7 @@ from core.version import __version__
 from core.safety import SafetyEngine
 from core.trash_manager import TrashManager
 from ui.help_text import get_help
+from ui.pkg_dialog import PackageOrphansDialog
 from core.i18n import get_language
 from core.log import get_logger
 
@@ -1102,15 +1103,19 @@ class OrphanCleanerGUI(QMainWindow):
 
     def _build_menu(self):
 
-        # --- Einstellungen ---
+        # --- Verwaiste Pakete: direkt in der Menüleiste (ein Klick, kein Untermenü) ---
 
-        settings_menu = self.menuBar().addMenu(tr("&Einstellungen"))
+        packages_action = QAction(tr("Verwaiste &Pakete..."), self)
+        packages_action.setStatusTip(
+            tr("Findet Pakete, die niemand mehr braucht, prüft sie und entfernt sie nach Bestätigung")
+        )
+        packages_action.triggered.connect(self.open_pkg_orphans)
+        self.menuBar().addAction(packages_action)
 
-        # Das Menü hat nur den Eintrag "Sprache" und wäre so schmal wie das Wort:
-        # der Untermenü-Pfeil klebte dann direkt am Text. Mindestbreite schafft Abstand.
-        settings_menu.setMinimumWidth(220)
+        # --- Sprache: die Sprachen stehen direkt im Menü ---
 
-        language_menu = settings_menu.addMenu(tr("&Sprache"))
+        language_menu = self.menuBar().addMenu(tr("&Sprache"))
+        language_menu.setMinimumWidth(180)
         language_menu.setStatusTip(tr("Sprache der Benutzeroberfläche wählen"))
 
         self._language_group = QActionGroup(self)
@@ -1229,7 +1234,7 @@ class OrphanCleanerGUI(QMainWindow):
             "<b>orphan-detector</b><br>"
             + tr("Version {version}", version=__version__)
             + "<br><br>"
-            + tr("Findet verwaiste Konfigurations-, Cache- und Datenordner im Home-Verzeichnis von Programmen, die nicht mehr installiert sind (keine verwaisten Pakete), schlägt sie vor und verschiebt sie auf Wunsch in den Papierkorb.")
+            + tr("Findet verwaiste Konfigurations-, Cache- und Datenordner im Home-Verzeichnis von Programmen, die nicht mehr installiert sind, schlägt sie vor und verschiebt sie auf Wunsch in den Papierkorb. Verwaiste Pakete lassen sich über „Verwaiste Pakete...“ in der Menüleiste prüfen und entfernen.")
             + "<br><br>"
             + tr("Hilfe: Menü <i>{menu}</i> oder Taste F1.", menu=tr("Hilfe"))
         )
@@ -1342,6 +1347,12 @@ class OrphanCleanerGUI(QMainWindow):
         self.restore_btn.setToolTip(tr("Öffnet den Papierkorb, um gelöschte Einträge wiederherzustellen"))
         sidebar_layout.addWidget(self.restore_btn)
 
+        self.pkg_btn = QPushButton(tr("Verwaiste Pakete..."))
+        self.pkg_btn.setToolTip(
+            tr("Findet Pakete, die niemand mehr braucht, prüft sie und entfernt sie nach Bestätigung")
+        )
+        sidebar_layout.addWidget(self.pkg_btn)
+
         self.progress = QProgressBar()
         self.progress.setRange(0, 1)
         self.progress.setValue(0)
@@ -1389,6 +1400,7 @@ class OrphanCleanerGUI(QMainWindow):
         self.web_btn.clicked.connect(lambda: self.web_lookup_selected())
         self.delete_btn.clicked.connect(self.on_delete_clicked)
         self.restore_btn.clicked.connect(self.on_restore_clicked)
+        self.pkg_btn.clicked.connect(self.open_pkg_orphans)
         self.search_box.textChanged.connect(self.proxy.set_search_text)
         self.view_combo.currentIndexChanged.connect(self._on_view_changed)
         self.model.dataChanged.connect(lambda *args: self._update_selection_summary())
@@ -1968,6 +1980,24 @@ class OrphanCleanerGUI(QMainWindow):
 
         dialog = RestoreDialog(self)
         dialog.exec()
+
+    def open_pkg_orphans(self):
+        """Fenster "Verwaiste Pakete"; danach wird ein neuer Scan angeboten, falls Pakete entfernt wurden."""
+
+        dialog = PackageOrphansDialog(self)
+        dialog.exec()
+
+        if not dialog.removed_any:
+            return
+
+        answer = QMessageBox.question(
+            self,
+            tr("Neuer Scan?"),
+            tr("Es wurden Pakete entfernt. Jetzt neu scannen, um Überreste dieser Programme im Home-Verzeichnis zu finden?"),
+        )
+
+        if answer == QMessageBox.StandardButton.Yes:
+            self.start_scan()
 
 
 # -----------------------------

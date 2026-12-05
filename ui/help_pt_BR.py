@@ -23,6 +23,7 @@ SECTIONS = [
     ("config", "Arquivo de configuração"),
     ("konsole", "Modos de console"),
     ("grenzen", "Limites e cuidados"),
+    ("pakete", "Pacotes órfãos"),
     ("faq", "Perguntas frequentes"),
 ]
 
@@ -46,6 +47,7 @@ HELP_HTML = """
 <a href="#config">Configuração</a> &middot;
 <a href="#konsole">Console</a> &middot;
 <a href="#grenzen">Limites</a> &middot;
+<a href="#pakete">Pacotes</a> &middot;
 <a href="#faq">FAQ</a>
 </p>
 
@@ -596,7 +598,7 @@ blacklist = []
 <li><code>language</code> - idioma da interface:
     <code>"de"</code>, <code>"en"</code>, <code>"fr"</code>, <code>"it"</code>,
     <code>"es"</code> ou <code>"pt_BR"</code>. É definido no menu
-    <i>Configurações → Idioma</i> e salvo automaticamente.</li>
+    <i>Idioma</i> e salvo automaticamente.</li>
 <li><code>appimage_dirs</code> - pastas adicionais em que ficam seus arquivos
     AppImage, por exemplo <code>["~/Programas"]</code>. As pastas padrão
     (veja <a href="#erkennung">Reconhecimento</a>) são sempre examinadas.</li>
@@ -667,6 +669,37 @@ não excluem nada:</p>
     a restauração.</li>
 </ul>
 
+<a name="pakete"></a>
+<h2>Pacotes órfãos</h2>
+<p>Além da busca no diretório pessoal, o programa pode encontrar e remover
+<b>pacotes órfãos</b>: pacotes instalados como dependência de que nada mais precisa.
+Abra em <i>Pacotes órfãos...</i> ou pelo botão de mesmo nome. Disponível
+apenas em distribuições que usam pacman.</p>
+<p>Como remover pacotes exige direitos de administrador e não pode ser desfeito por uma
+lixeira, aplicam-se regras mais rígidas:</p>
+<ol>
+<li><b>Dois níveis.</b> <i>Órfão seguro</i>: nada precisa do pacote, nem de forma opcional.
+    <i>Necessário apenas de forma opcional</i>: um programa instalado o usa para um recurso
+    extra (p. ex. suporte a GPU). Esses pacotes ficam ocultos, nunca vêm pré-selecionados e
+    precisam ser exibidos deliberadamente. Pacotes externos (AUR) são marcados e também não
+    vêm pré-selecionados.</li>
+<li><b>Verificação detalhada.</b> Ao selecionar, o programa mostra descrição, tamanho,
+    motivo da instalação e quem requer o pacote ou o usa de forma opcional.</li>
+<li><b>Cascata (opção).</b> Por padrão, remove-se exatamente o que está marcado. Com "Remover também as dependências que não são mais necessárias", saem também as dependências de que depois nada precisa <i>estritamente</i> - o uso opcional não conta, então toda uma pilha (p. ex. ROCm) pode sumir. A simulação mostra isso antes.</li>
+<li><b>Simulação.</b> Antes da remoção, calcula-se o que <i>realmente</i> desapareceria,
+    incluindo dependências que se tornam desnecessárias. Se um pacote instalado
+    explicitamente ou do núcleo do sistema fosse afetado, a remoção é recusada.</li>
+<li><b>Confirmação.</b> Você vê a lista, os avisos e o comando exato e precisa confirmar
+    explicitamente.</li>
+<li><b>Backup e restauração.</b> A lista é salva antes
+    (<code>~/.local/state/orphan-detector/removed-packages/</code>). <i>Restaurar...</i>
+    instala os pacotes novamente, marcados como dependências; os externos só se o arquivo
+    ainda estiver no cache de pacotes.</li>
+<li><b>Verificação final.</b> Depois, o programa confere se os pacotes realmente sumiram e
+    oferece um novo escaneamento para achar restos no diretório pessoal.</li>
+</ol>
+<p>Para apenas ver, sem alterar nada: <code>orphan_detector.py --packages</code>.</p>
+
 <a name="faq"></a>
 <h2>Perguntas frequentes</h2>
 <p><b>Por que a tabela mostra poucas entradas após a varredura?</b><br>
@@ -725,7 +758,7 @@ antes e a pasta não foi modificada depois, o
 desconto não se aplica.</p>
 
 <p><b>Como mudo o idioma?</b><br>
-Menu <i>Configurações → Idioma</i>. A mudança vale imediatamente e é
+Menu <i>Idioma</i>. A mudança vale imediatamente e é
 lembrada.</p>
 
 <p><b>Meu programa AppImage aparece como “órfão”.</b><br>

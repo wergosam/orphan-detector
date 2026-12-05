@@ -23,6 +23,7 @@ SECTIONS = [
     ("config", "Configuration file"),
     ("konsole", "Console modes"),
     ("grenzen", "Limits and cautions"),
+    ("pakete", "Orphaned packages"),
     ("faq", "Frequently asked questions"),
 ]
 
@@ -46,6 +47,7 @@ HELP_HTML = """
 <a href="#config">Configuration</a> &middot;
 <a href="#konsole">Console</a> &middot;
 <a href="#grenzen">Limits</a> &middot;
+<a href="#pakete">Packages</a> &middot;
 <a href="#faq">FAQ</a>
 </p>
 
@@ -596,7 +598,7 @@ blacklist = []
 <li><code>language</code> - language of the user interface:
     <code>"de"</code>, <code>"en"</code>, <code>"fr"</code>, <code>"it"</code>,
     <code>"es"</code> or <code>"pt_BR"</code>. It is set in the menu
-    <i>Settings → Language</i> and saved automatically.</li>
+    <i>Language</i> and saved automatically.</li>
 <li><code>appimage_dirs</code> - additional folders in which your AppImage
     files are located, for example <code>["~/Programs"]</code>. The default
     folders (see <a href="#erkennung">Recognition</a>) are always searched.</li>
@@ -667,6 +669,36 @@ delete nothing:</p>
     the restore function.</li>
 </ul>
 
+<a name="pakete"></a>
+<h2>Orphaned packages</h2>
+<p>In addition to searching the home directory, the program can find and remove
+<b>orphaned packages</b>: packages that were installed as a dependency and that nothing
+needs any more. Open it via <i>Orphaned packages...</i> or the button of the same
+name. It is only available on distributions that use pacman.</p>
+<p>Because removing packages needs administrator rights and cannot be undone through a
+trash folder, stricter rules apply:</p>
+<ol>
+<li><b>Two levels.</b> <i>Safely orphaned</i> means nothing needs the package, not even
+    optionally. <i>Only optionally needed</i> means an installed program uses it for an
+    extra feature (e.g. GPU support). These packages are hidden, never preselected and must
+    be shown deliberately. Foreign packages (AUR) are marked and not preselected either.</li>
+<li><b>Detailed check.</b> When you select a package, the program shows its description,
+    size, install reason and who requires it or uses it optionally.</li>
+<li><b>Cascade (option).</b> By default exactly what is ticked is removed. With "Also remove dependencies that are no longer needed", dependencies that nothing <i>strictly</i> needs afterwards go too - optional use does not count, so a whole stack (e.g. ROCm) can disappear. The simulation shows this beforehand.</li>
+<li><b>Simulation.</b> Before removal it calculates what would <i>really</i> disappear,
+    including dependencies that become unneeded. If an explicitly installed or system-core
+    package were affected, the removal is refused.</li>
+<li><b>Confirmation.</b> You see the list, warnings and the exact command and must confirm
+    explicitly.</li>
+<li><b>Backup and restore.</b> The list is saved beforehand
+    (<code>~/.local/state/orphan-detector/removed-packages/</code>). <i>Restore...</i>
+    installs the packages again, marked as dependencies; foreign packages only if their
+    file is still in the package cache.</li>
+<li><b>Verification.</b> Afterwards the program checks that the packages are really gone
+    and offers a new scan to find leftovers in the home directory.</li>
+</ol>
+<p>To only look without changing anything: <code>orphan_detector.py --packages</code>.</p>
+
 <a name="faq"></a>
 <h2>Frequently asked questions</h2>
 <p><b>Why does the table show only a few entries after the scan?</b><br>
@@ -725,7 +757,7 @@ beforehand and the folder was not modified afterwards, the
 deduction does not apply.</p>
 
 <p><b>How do I change the language?</b><br>
-Menu <i>Settings → Language</i>. The change applies immediately and is
+Menu <i>Language</i>. The change applies immediately and is
 remembered.</p>
 
 <p><b>My AppImage program shows up as “orphaned”.</b><br>

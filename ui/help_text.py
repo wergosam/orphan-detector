@@ -28,6 +28,7 @@ SECTIONS = [
     ("config", "Konfigurationsdatei"),
     ("konsole", "Konsolen-Modi"),
     ("grenzen", "Grenzen und Vorsichtshinweise"),
+    ("pakete", "Verwaiste Pakete"),
     ("faq", "Häufige Fragen"),
 ]
 
@@ -51,6 +52,7 @@ HELP_HTML = """
 <a href="#config">Konfiguration</a> &middot;
 <a href="#konsole">Konsole</a> &middot;
 <a href="#grenzen">Grenzen</a> &middot;
+<a href="#pakete">Pakete</a> &middot;
 <a href="#faq">FAQ</a>
 </p>
 
@@ -604,7 +606,7 @@ blacklist = []
 <li><code>language</code> - Sprache der Benutzeroberfläche:
     <code>"de"</code>, <code>"en"</code>, <code>"fr"</code>, <code>"it"</code>,
     <code>"es"</code> oder <code>"pt_BR"</code>. Sie wird im Menü
-    <i>Einstellungen → Sprache</i> gewählt und automatisch gespeichert.</li>
+    <i>Sprache</i> gewählt und automatisch gespeichert.</li>
 <li><code>appimage_dirs</code> - zusätzliche Ordner, in denen deine
     AppImage-Dateien liegen, zum Beispiel <code>["~/Programme"]</code>. Die
     Standardordner (siehe <a href="#erkennung">Erkennung</a>) werden immer
@@ -677,6 +679,37 @@ nichts löschen:</p>
     Wiederherstellung rückgängig machen.</li>
 </ul>
 
+<a name="pakete"></a>
+<h2>Verwaiste Pakete</h2>
+<p>Zusätzlich zur Suche im Home-Verzeichnis kann das Programm <b>verwaiste Pakete</b>
+finden und entfernen: Pakete, die als Abhängigkeit installiert wurden und die nichts
+mehr braucht. Du erreichst die Funktion über <i>Verwaiste Pakete...</i>
+oder den gleichnamigen Knopf. Sie ist nur auf Distributionen mit pacman verfügbar.</p>
+<p>Weil das Entfernen von Paketen Administratorrechte braucht und nicht über einen
+Papierkorb rückgängig zu machen ist, gelten strengere Regeln:</p>
+<ol>
+<li><b>Zwei Stufen.</b> <i>Sicher verwaist</i> heißt: nichts braucht das Paket, auch
+    nicht optional. <i>Nur optional benötigt</i> heißt: ein installiertes Programm nutzt
+    es für eine Zusatzfunktion (z. B. GPU-Unterstützung). Diese Pakete sind
+    ausgeblendet, nie vorausgewählt und müssen bewusst eingeblendet werden.
+    Fremdpakete (AUR) sind markiert und ebenfalls nicht vorausgewählt.</li>
+<li><b>Einzelprüfung.</b> Beim Markieren zeigt das Programm Beschreibung, Größe,
+    Installationsgrund sowie wer das Paket benötigt oder optional nutzt.</li>
+<li><b>Kaskade (Option).</b> Standardmäßig wird genau das Angehakte entfernt. Mit „Nicht mehr benötigte Abhängigkeiten mitentfernen“ verschwinden zusätzlich Abhängigkeiten, die danach nichts mehr <i>zwingend</i> braucht - optionale Nutzung zählt nicht, deshalb kann ein ganzer Stack (z. B. ROCm) mitgehen. Die Simulation zeigt das vorher.</li>
+<li><b>Simulation.</b> Vor dem Entfernen wird berechnet, was <i>wirklich</i> verschwände,
+    einschließlich nachrückender Abhängigkeiten. Wäre ein ausdrücklich installiertes
+    Paket oder ein Systemkern-Paket betroffen, wird das Entfernen verweigert.</li>
+<li><b>Bestätigung.</b> Du siehst die Liste, Warnungen und den genauen Befehl und musst
+    ausdrücklich bestätigen.</li>
+<li><b>Sicherung und Wiederherstellung.</b> Die Liste wird vorher gespeichert
+    (<code>~/.local/state/orphan-detector/removed-packages/</code>). Über
+    <i>Wiederherstellen...</i> werden die Pakete wieder installiert, als Abhängigkeit
+    markiert; Fremdpakete nur, wenn ihre Datei noch im Paketcache liegt.</li>
+<li><b>Nachprüfung.</b> Nach dem Entfernen wird kontrolliert, ob die Pakete wirklich weg
+    sind. Danach bietet das Programm einen neuen Scan an, um Überreste im Home zu finden.</li>
+</ol>
+<p>Nur ansehen, ohne etwas zu verändern: <code>orphan_detector.py --packages</code>.</p>
+
 <a name="faq"></a>
 <h2>Häufige Fragen</h2>
 <p><b>Warum zeigt die Tabelle nach dem Scan nur wenige Einträge?</b><br>
@@ -735,7 +768,7 @@ vorher deinstalliert und der Ordner danach nicht mehr verändert, entfällt der
 Abzug.</p>
 
 <p><b>Wie ändere ich die Sprache?</b><br>
-Menü <i>Einstellungen → Sprache</i>. Die Änderung gilt sofort und wird
+Menü <i>Sprache</i>. Die Änderung gilt sofort und wird
 gespeichert.</p>
 
 <p><b>Mein AppImage-Programm erscheint als „verwaist“.</b><br>

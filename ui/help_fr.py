@@ -23,6 +23,7 @@ SECTIONS = [
     ("config", "Fichier de configuration"),
     ("konsole", "Modes console"),
     ("grenzen", "Limites et précautions"),
+    ("pakete", "Paquets orphelins"),
     ("faq", "Questions fréquentes"),
 ]
 
@@ -46,6 +47,7 @@ HELP_HTML = """
 <a href="#config">Configuration</a> &middot;
 <a href="#konsole">Console</a> &middot;
 <a href="#grenzen">Limites</a> &middot;
+<a href="#pakete">Paquets</a> &middot;
 <a href="#faq">FAQ</a>
 </p>
 
@@ -596,7 +598,7 @@ blacklist = []
 <li><code>language</code> - langue de l'interface :
     <code>"de"</code>, <code>"en"</code>, <code>"fr"</code>, <code>"it"</code>,
     <code>"es"</code> ou <code>"pt_BR"</code>. Elle se règle dans le menu
-    <i>Paramètres → Langue</i> et est enregistrée automatiquement.</li>
+    <i>Langue</i> et est enregistrée automatiquement.</li>
 <li><code>appimage_dirs</code> - dossiers supplémentaires où se trouvent vos fichiers
     AppImage, par exemple <code>["~/Programmes"]</code>. Les dossiers par défaut
     (voir <a href="#erkennung">Reconnaissance</a>) sont toujours explorés.</li>
@@ -667,6 +669,37 @@ ne suppriment rien :</p>
     la restauration.</li>
 </ul>
 
+<a name="pakete"></a>
+<h2>Paquets orphelins</h2>
+<p>En plus de la recherche dans le répertoire personnel, le programme peut trouver et
+supprimer des <b>paquets orphelins</b> : des paquets installés comme dépendance dont plus
+rien n'a besoin. Accès via <i>Paquets orphelins...</i> ou le bouton du même nom.
+Disponible uniquement sur les distributions utilisant pacman.</p>
+<p>Comme la suppression de paquets exige les droits d'administrateur et ne peut pas être
+annulée via une corbeille, des règles plus strictes s'appliquent :</p>
+<ol>
+<li><b>Deux niveaux.</b> <i>Orphelin sûr</i> : rien n'a besoin du paquet, même en option.
+    <i>Requis seulement en option</i> : un programme installé l'utilise pour une fonction
+    supplémentaire (p. ex. la prise en charge du GPU). Ces paquets sont masqués, jamais
+    présélectionnés et doivent être affichés volontairement. Les paquets externes (AUR)
+    sont signalés et non présélectionnés.</li>
+<li><b>Vérification détaillée.</b> À la sélection, le programme affiche la description, la
+    taille, la raison d'installation et qui requiert le paquet ou l'utilise en option.</li>
+<li><b>Cascade (option).</b> Par défaut, exactement ce qui est coché est supprimé. Avec « Supprimer aussi les dépendances devenues inutiles », les dépendances dont plus rien n'a <i>strictement</i> besoin partent aussi - l'usage optionnel ne compte pas, donc toute une pile (p. ex. ROCm) peut disparaître. La simulation l'affiche au préalable.</li>
+<li><b>Simulation.</b> Avant la suppression, il calcule ce qui disparaîtrait <i>réellement</i>,
+    y compris les dépendances devenues inutiles. Si un paquet installé explicitement ou du
+    cœur du système était concerné, la suppression est refusée.</li>
+<li><b>Confirmation.</b> Vous voyez la liste, les avertissements et la commande exacte, et
+    devez confirmer explicitement.</li>
+<li><b>Sauvegarde et restauration.</b> La liste est enregistrée au préalable
+    (<code>~/.local/state/orphan-detector/removed-packages/</code>). <i>Restaurer...</i>
+    réinstalle les paquets, marqués comme dépendances ; les paquets externes seulement si
+    leur fichier est encore dans le cache de paquets.</li>
+<li><b>Contrôle final.</b> Ensuite, le programme vérifie que les paquets ont bien disparu
+    et propose un nouveau scan pour trouver les restes dans le répertoire personnel.</li>
+</ol>
+<p>Pour seulement consulter, sans rien modifier : <code>orphan_detector.py --packages</code>.</p>
+
 <a name="faq"></a>
 <h2>Questions fréquentes</h2>
 <p><b>Pourquoi le tableau n'affiche-t-il que peu d'entrées après l'analyse ?</b><br>
@@ -725,7 +758,7 @@ auparavant et que le dossier n'a pas été modifié ensuite, le retrait
 ne s'applique pas.</p>
 
 <p><b>Comment changer la langue ?</b><br>
-Menu <i>Paramètres → Langue</i>. Le changement s'applique immédiatement et est
+Menu <i>Langue</i>. Le changement s'applique immédiatement et est
 mémorisé.</p>
 
 <p><b>Mon programme AppImage apparaît comme « orphelin ».</b><br>

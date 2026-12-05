@@ -103,6 +103,24 @@ python3 orphan_detector.py --log-file       # Pfad der Logdatei ausgeben
 Die Logdatei liegt unter `~/.local/state/orphan-detector/orphan-detector.log`
 (Menü: Hilfe → Protokoll-Ordner öffnen).
 
+## Verwaiste Pakete (nur pacman-Familie)
+
+Zusätzlich zu den Ordnern im Home findet das Programm verwaiste **Pakete**
+(Menüleiste *Verwaiste Pakete...*; nur Ansicht: `orphan_detector.py --packages`).
+Weil das Entfernen Root-Rechte braucht und nicht über einen Papierkorb rückgängig
+zu machen ist, gelten strengere Regeln:
+
+- zwei Stufen: *sicher verwaist* (`-Qdtq`) und *nur optional benötigt* (Differenz zu `-Qdttq`) -
+  Letztere sind ausgeblendet und nie vorausgewählt; Fremdpakete (AUR) sind markiert
+- Standard: es wird nur entfernt, was angehakt ist (`-Rn`). Die Option *Abhängigkeiten mitentfernen*
+  (`-Rns`, wie orphan-manager) zieht zusätzlich alles nach, was danach nichts mehr *zwingend* braucht -
+  optionale Nutzung zählt dabei nicht, so kann ein ganzer Stack (z. B. ROCm) verschwinden
+- Simulation (`-Rnp` bzw. `-Rnsp`) vor dem Entfernen; ausdrücklich installierte oder Systemkern-Pakete in der Kaskade sperren das Entfernen
+- Bestätigung mit angezeigtem Befehl, Ausführung über `pkexec`
+- Sicherung der Liste in `~/.local/state/orphan-detector/removed-packages/` und
+  *Wiederherstellen...* (Repository, bei Fremdpaketen aus dem Paketcache)
+- Nachprüfung, danach Angebot eines neuen Home-Scans
+
 ## Tests
 
 ```bash
@@ -141,4 +159,3 @@ git add PKGBUILD .SRCINFO && git commit -m "orphan-detector 1.8.2" && git push
 Die Tests laufen bei jedem Push über GitHub Actions (`.github/workflows/tests.yml`),
 auch in Containern von Arch, Debian, Fedora und openSUSE.
 
-# orphan-detector

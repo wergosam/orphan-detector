@@ -23,6 +23,7 @@ SECTIONS = [
     ("config", "Archivo de configuración"),
     ("konsole", "Modos de consola"),
     ("grenzen", "Límites y precauciones"),
+    ("pakete", "Paquetes huérfanos"),
     ("faq", "Preguntas frecuentes"),
 ]
 
@@ -46,6 +47,7 @@ HELP_HTML = """
 <a href="#config">Configuración</a> &middot;
 <a href="#konsole">Consola</a> &middot;
 <a href="#grenzen">Límites</a> &middot;
+<a href="#pakete">Paquetes</a> &middot;
 <a href="#faq">FAQ</a>
 </p>
 
@@ -596,7 +598,7 @@ blacklist = []
 <li><code>language</code> - idioma de la interfaz:
     <code>"de"</code>, <code>"en"</code>, <code>"fr"</code>, <code>"it"</code>,
     <code>"es"</code> o <code>"pt_BR"</code>. Se ajusta en el menú
-    <i>Configuración → Idioma</i> y se guarda automáticamente.</li>
+    <i>Idioma</i> y se guarda automáticamente.</li>
 <li><code>appimage_dirs</code> - carpetas adicionales en las que están tus archivos
     AppImage, por ejemplo <code>["~/Programas"]</code>. Las carpetas predeterminadas
     (véase <a href="#erkennung">Reconocimiento</a>) siempre se exploran.</li>
@@ -667,6 +669,37 @@ no eliminan nada:</p>
     la restauración.</li>
 </ul>
 
+<a name="pakete"></a>
+<h2>Paquetes huérfanos</h2>
+<p>Además de buscar en el directorio personal, el programa puede encontrar y eliminar
+<b>paquetes huérfanos</b>: paquetes instalados como dependencia que ya nada necesita.
+Se abre desde <i>Paquetes huérfanos...</i> o con el botón del mismo nombre.
+Solo está disponible en distribuciones que usan pacman.</p>
+<p>Como eliminar paquetes requiere derechos de administrador y no se puede deshacer
+mediante una papelera, se aplican reglas más estrictas:</p>
+<ol>
+<li><b>Dos niveles.</b> <i>Huérfano seguro</i>: nada necesita el paquete, ni siquiera de
+    forma opcional. <i>Solo necesario de forma opcional</i>: un programa instalado lo usa
+    para una función adicional (p. ej. compatibilidad con la GPU). Estos paquetes están
+    ocultos, nunca preseleccionados y hay que mostrarlos deliberadamente. Los paquetes
+    externos (AUR) están marcados y tampoco se preseleccionan.</li>
+<li><b>Comprobación detallada.</b> Al seleccionar un paquete se muestran descripción,
+    tamaño, motivo de la instalación y quién lo requiere o lo usa de forma opcional.</li>
+<li><b>En cascada (opción).</b> Por defecto se elimina exactamente lo marcado. Con «Eliminar también las dependencias que ya no se necesitan» se van además las dependencias que después nada necesita <i>de forma estricta</i>; el uso opcional no cuenta, así que puede desaparecer toda una pila (p. ej. ROCm). La simulación lo muestra antes.</li>
+<li><b>Simulación.</b> Antes de eliminar se calcula qué desaparecería <i>realmente</i>,
+    incluidas las dependencias que dejan de ser necesarias. Si afectara a un paquete
+    instalado explícitamente o del núcleo del sistema, se rechaza la eliminación.</li>
+<li><b>Confirmación.</b> Verá la lista, las advertencias y el comando exacto, y debe
+    confirmar expresamente.</li>
+<li><b>Copia y restauración.</b> La lista se guarda antes
+    (<code>~/.local/state/orphan-detector/removed-packages/</code>). <i>Restaurar...</i>
+    vuelve a instalar los paquetes, marcados como dependencias; los externos solo si su
+    archivo sigue en la caché de paquetes.</li>
+<li><b>Verificación final.</b> Después se comprueba que los paquetes realmente han
+    desaparecido y se ofrece un nuevo escaneo para hallar restos en el directorio personal.</li>
+</ol>
+<p>Solo para mirar sin cambiar nada: <code>orphan_detector.py --packages</code>.</p>
+
 <a name="faq"></a>
 <h2>Preguntas frecuentes</h2>
 <p><b>¿Por qué la tabla muestra pocas entradas tras el análisis?</b><br>
@@ -725,7 +758,7 @@ antes y la carpeta no se modificó después, el
 descuento no se aplica.</p>
 
 <p><b>¿Cómo cambio el idioma?</b><br>
-Menú <i>Configuración → Idioma</i>. El cambio se aplica de inmediato y se
+Menú <i>Idioma</i>. El cambio se aplica de inmediato y se
 recuerda.</p>
 
 <p><b>Mi programa AppImage aparece como «huérfano».</b><br>

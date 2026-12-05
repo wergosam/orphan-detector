@@ -395,12 +395,12 @@ _T: dict[str, dict[str, str]] = {
                                "Sobre o orphan-detector"),
     "Version {version}": _e("Version {version}", "Version {version}", "Versione {version}",
                             "Versión {version}", "Versão {version}"),
-    "Findet verwaiste Konfigurations-, Cache- und Datenordner im Home-Verzeichnis von Programmen, die nicht mehr installiert sind (keine verwaisten Pakete), schlägt sie vor und verschiebt sie auf Wunsch in den Papierkorb.": _e(
-        "Finds orphaned configuration, cache and data folders in the home directory belonging to programs that are no longer installed (not orphaned packages), suggests them and moves them to the trash on request.",
-        "Trouve les dossiers de configuration, de cache et de données orphelins dans le répertoire personnel, appartenant à des programmes qui ne sont plus installés (pas des paquets orphelins), les propose et les déplace vers la corbeille sur demande.",
-        "Trova le cartelle di configurazione, cache e dati orfane nella directory home appartenenti a programmi non più installati (non pacchetti orfani), le propone e, su richiesta, le sposta nel cestino.",
-        "Encuentra carpetas huérfanas de configuración, caché y datos en el directorio personal que pertenecen a programas que ya no están instalados (no paquetes huérfanos), las propone y, si se desea, las mueve a la papelera.",
-        "Encontra pastas órfãs de configuração, cache e dados no diretório pessoal pertencentes a programas que não estão mais instalados (não pacotes órfãos), sugere-as e, se desejado, move-as para a lixeira."),
+    "Findet verwaiste Konfigurations-, Cache- und Datenordner im Home-Verzeichnis von Programmen, die nicht mehr installiert sind, schlägt sie vor und verschiebt sie auf Wunsch in den Papierkorb. Verwaiste Pakete lassen sich über „Verwaiste Pakete...“ in der Menüleiste prüfen und entfernen.": _e(
+        "Finds orphaned configuration, cache and data folders in the home directory belonging to programs that are no longer installed, suggests them and moves them to the trash on request. Orphaned packages can be checked and removed via \u201cOrphaned packages...\u201d in the menu bar.",
+        "Trouve les dossiers de configuration, de cache et de donn\u00e9es orphelins dans le r\u00e9pertoire personnel, appartenant \u00e0 des programmes qui ne sont plus install\u00e9s, les propose et les d\u00e9place vers la corbeille sur demande. Les paquets orphelins se v\u00e9rifient et se suppriment via \u00ab Paquets orphelins... \u00bb dans la barre de menus.",
+        "Trova le cartelle di configurazione, cache e dati orfane nella directory home appartenenti a programmi non pi\u00f9 installati, le propone e, su richiesta, le sposta nel cestino. I pacchetti orfani si controllano e si rimuovono da \u00abPacchetti orfani...\u00bb nella barra dei menu.",
+        "Encuentra carpetas hu\u00e9rfanas de configuraci\u00f3n, cach\u00e9 y datos en el directorio personal que pertenecen a programas que ya no est\u00e1n instalados, las propone y, si se desea, las mueve a la papelera. Los paquetes hu\u00e9rfanos se pueden revisar y eliminar desde \u00abPaquetes hu\u00e9rfanos...\u00bb en la barra de men\u00fas.",
+        "Encontra pastas \u00f3rf\u00e3s de configura\u00e7\u00e3o, cache e dados no diret\u00f3rio pessoal pertencentes a programas que n\u00e3o est\u00e3o mais instalados, sugere-as e, se desejado, move-as para a lixeira. Os pacotes \u00f3rf\u00e3os podem ser verificados e removidos por \u201cPacotes \u00f3rf\u00e3os...\u201d na barra de menus."),
     "Hilfe: Menü <i>{menu}</i> oder Taste F1.": _e(
         "Help: <i>{menu}</i> menu or the F1 key.",
         "Aide : menu <i>{menu}</i> ou touche F1.",
@@ -672,3 +672,8 @@ _T.update(_WEB_T)
 from core.i18n_config import CONFIG_T as _CONFIG_T  # noqa: E402
 
 _T.update(_CONFIG_T)
+
+# Übersetzungen von "Verwaiste Pakete" (core/pkg_report.py, ui/pkg_dialog.py) einbinden
+from core.i18n_pkgs import PKGS_T as _PKGS_T  # noqa: E402
+
+_T.update(_PKGS_T)

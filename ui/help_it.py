@@ -23,6 +23,7 @@ SECTIONS = [
     ("config", "File di configurazione"),
     ("konsole", "Modalità console"),
     ("grenzen", "Limiti e avvertenze"),
+    ("pakete", "Pacchetti orfani"),
     ("faq", "Domande frequenti"),
 ]
 
@@ -46,6 +47,7 @@ HELP_HTML = """
 <a href="#config">Configurazione</a> &middot;
 <a href="#konsole">Console</a> &middot;
 <a href="#grenzen">Limiti</a> &middot;
+<a href="#pakete">Pacchetti</a> &middot;
 <a href="#faq">FAQ</a>
 </p>
 
@@ -596,7 +598,7 @@ blacklist = []
 <li><code>language</code> - lingua dell'interfaccia:
     <code>"de"</code>, <code>"en"</code>, <code>"fr"</code>, <code>"it"</code>,
     <code>"es"</code> o <code>"pt_BR"</code>. Si imposta nel menu
-    <i>Impostazioni → Lingua</i> e viene salvata automaticamente.</li>
+    <i>Lingua</i> e viene salvata automaticamente.</li>
 <li><code>appimage_dirs</code> - cartelle aggiuntive in cui si trovano i tuoi file
     AppImage, per esempio <code>["~/Programmi"]</code>. Le cartelle predefinite
     (vedi <a href="#erkennung">Riconoscimento</a>) vengono sempre esaminate.</li>
@@ -667,6 +669,37 @@ non eliminano nulla:</p>
     il ripristino.</li>
 </ul>
 
+<a name="pakete"></a>
+<h2>Pacchetti orfani</h2>
+<p>Oltre alla ricerca nella directory home, il programma può trovare e rimuovere i
+<b>pacchetti orfani</b>: pacchetti installati come dipendenza che nulla richiede più.
+Si apre da <i>Pacchetti orfani...</i> o con il pulsante omonimo. Disponibile
+solo sulle distribuzioni che usano pacman.</p>
+<p>Poiché la rimozione dei pacchetti richiede i diritti di amministratore e non si può
+annullare tramite un cestino, valgono regole più severe:</p>
+<ol>
+<li><b>Due livelli.</b> <i>Orfano sicuro</i>: nulla richiede il pacchetto, nemmeno come
+    opzione. <i>Richiesto solo come opzione</i>: un programma installato lo usa per una
+    funzione aggiuntiva (p. es. il supporto GPU). Questi pacchetti sono nascosti, mai
+    preselezionati e vanno mostrati deliberatamente. I pacchetti esterni (AUR) sono
+    contrassegnati e non preselezionati.</li>
+<li><b>Controllo dettagliato.</b> Alla selezione il programma mostra descrizione,
+    dimensione, motivo dell'installazione e chi richiede il pacchetto o lo usa come opzione.</li>
+<li><b>A cascata (opzione).</b> Per impostazione predefinita viene rimosso esattamente ciò che è spuntato. Con «Rimuovi anche le dipendenze non più necessarie» se ne vanno anche le dipendenze che poi nulla richiede <i>strettamente</i> - l'uso opzionale non conta, quindi può sparire un intero stack (p. es. ROCm). La simulazione lo mostra prima.</li>
+<li><b>Simulazione.</b> Prima della rimozione calcola cosa scomparirebbe <i>davvero</i>,
+    comprese le dipendenze che diventano inutili. Se fosse coinvolto un pacchetto
+    installato esplicitamente o del nucleo del sistema, la rimozione viene rifiutata.</li>
+<li><b>Conferma.</b> Vedi l'elenco, gli avvisi e il comando esatto e devi confermare
+    esplicitamente.</li>
+<li><b>Salvataggio e ripristino.</b> L'elenco viene salvato prima
+    (<code>~/.local/state/orphan-detector/removed-packages/</code>). <i>Ripristina...</i>
+    reinstalla i pacchetti, contrassegnati come dipendenze; quelli esterni solo se il file è
+    ancora nella cache dei pacchetti.</li>
+<li><b>Verifica finale.</b> Poi il programma controlla che i pacchetti siano davvero spariti
+    e propone una nuova scansione per trovare i resti nella directory home.</li>
+</ol>
+<p>Per guardare soltanto, senza modificare nulla: <code>orphan_detector.py --packages</code>.</p>
+
 <a name="faq"></a>
 <h2>Domande frequenti</h2>
 <p><b>Perché dopo la scansione la tabella mostra solo poche voci?</b><br>
@@ -725,7 +758,7 @@ in precedenza e la cartella non è stata modificata dopo, la
 detrazione non si applica.</p>
 
 <p><b>Come cambio la lingua?</b><br>
-Menu <i>Impostazioni → Lingua</i>. La modifica si applica subito e viene
+Menu <i>Lingua</i>. La modifica si applica subito e viene
 memorizzata.</p>
 
 <p><b>Il mio programma AppImage compare come «orfano».</b><br>
