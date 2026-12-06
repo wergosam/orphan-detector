@@ -1,7 +1,7 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>    # TODO: eintragen
 pkgname=orphan-detector
-pkgver=1.8.2
-pkgrel=5
+pkgver=1.8.4
+pkgrel=1
 pkgdesc='Finds leftover folders of uninstalled programs in the home directory (PyQt6 GUI)'
 arch=('any')
 url='https://github.com/wergosam/orphan-detector'    # TODO: GitHub-Benutzer eintragen
